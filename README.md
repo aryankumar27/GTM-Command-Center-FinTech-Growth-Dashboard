@@ -8,7 +8,7 @@
 
 A high-fidelity, fully interactive web-based SaaS dashboard that functions as a **growth intelligence and revenue operations platform** — designed for two simultaneous users:
 
-- **Skydo's internal GTM team** — product managers, growth analysts, and business leadership who need a single source of truth for acquisition, activation, retention, and expansion data
+- **Internal GTM team** — product managers, growth analysts, and business leadership who need a single source of truth for acquisition, activation, retention, and expansion data
 - **Indian service exporters** — agencies, SaaS consultancies, and freelancers who need complete visibility into their international payment pipeline and cash flow
 
 The core philosophy: move Skydo from a **transaction tool** to a **growth operating system**.
