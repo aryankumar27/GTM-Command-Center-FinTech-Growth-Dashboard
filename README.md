@@ -1,8 +1,7 @@
-# Skydo GTM Command Center
+# GTM Command Center
 ### Revenue Intelligence + Growth Operations Platform for Indian Service Exporters
 
-> Built as a PS-II internship project proposal for **Skydo Technologies, Bengaluru** — GTM Associate Intern role, BITS Pilani Practice School 2026-27.
-
+> 
 ---
 
 ## What is this?
@@ -88,24 +87,13 @@ No backend. No database. No framework dependencies beyond Chart.js.
 
 ---
 
-## Project Context
-
-**Role targeted**: GTM Associate Intern — Skydo Technologies, Bengaluru  
-**Institution**: BITS Pilani, Practice School Division  
-**Semester**: PS-II, First Semester 2026-27  
-**Stipend**: ₹75,000/month  
-**Selection**: Interview-based
-
-The JD required:
-> *"Work with the product & growth team to design and execute market entry and expansion strategy."*
-
-This dashboard is the tangible answer to that requirement — a functional product proposal that demonstrates understanding of GTM strategy, fintech economics, customer segmentation, growth experimentation, and cross-functional data visibility.
+a functional product proposal that demonstrates understanding of GTM strategy, fintech economics, customer segmentation, growth experimentation, and cross-functional data visibility.
 
 ---
 
 ## What Each Module Demonstrates
 
-**For the interviewer**, each module maps to a specific GTM competency:
+ each module maps to a specific GTM competency:
 
 - **Funnel Analytics** → Growth funnel optimisation, identifying drop-off points
 - **Segment Intelligence** → ICP definition, unit economics (LTV/CAC), resource allocation
@@ -118,7 +106,7 @@ This dashboard is the tangible answer to that requirement — a functional produ
 
 ## One-Line Positioning
 
-> *Skydo GTM Command Center is a growth intelligence and revenue operations platform that helps Skydo's product and growth teams identify, activate, retain, and expand the most valuable Indian service exporters — while giving those exporters complete visibility into their payment lifecycle and business cash flow.*
+> *GTM Command Center is a growth intelligence and revenue operations platform that helps product and growth teams identify, activate, retain, and expand the most valuable Indian service exporters — while giving those exporters complete visibility into their payment lifecycle and business cash flow.*
 
 ---
 
