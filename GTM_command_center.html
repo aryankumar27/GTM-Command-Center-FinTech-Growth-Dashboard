@@ -1,0 +1,549 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#f4f6fa;color:#1a2035;min-height:100vh}
+.shell{display:flex;min-height:100vh}
+.sidebar{width:220px;background:#0f1c3f;color:#fff;display:flex;flex-direction:column;padding:0;flex-shrink:0}
+.sidebar-logo{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:#00d4aa;letter-spacing:.3px}
+.logo-sub{font-size:10px;color:rgba(255,255,255,.4);margin-top:3px;line-height:1.3}
+.nav{padding:12px 0;flex:1}
+.nav-section{font-size:9px;font-weight:600;color:rgba(255,255,255,.3);letter-spacing:1.2px;padding:8px 18px 4px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 18px;cursor:pointer;font-size:12.5px;color:rgba(255,255,255,.55);transition:all .15s;border-left:2px solid transparent}
+.nav-item:hover{color:#fff;background:rgba(255,255,255,.05)}
+.nav-item.active{color:#00d4aa;background:rgba(0,212,170,.08);border-left-color:#00d4aa}
+.nav-icon{width:16px;height:16px;opacity:.7;flex-shrink:0}
+.nav-item.active .nav-icon{opacity:1}
+.sidebar-bottom{padding:14px 18px;border-top:1px solid rgba(255,255,255,.08)}
+.status-dot{display:inline-block;width:6px;height:6px;background:#00d4aa;border-radius:50%;margin-right:6px}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.topbar{background:#fff;border-bottom:1px solid #e8ecf0;padding:0 28px;height:52px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.topbar-left{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#0f1c3f}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.badge-live{font-size:10px;background:#dcfdf4;color:#0a7a5a;border-radius:20px;padding:3px 10px;font-weight:600}
+.topbar-avatar{width:30px;height:30px;background:#0f1c3f;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#00d4aa}
+.content{padding:24px 28px;flex:1}
+.module{display:none}
+.module.active{display:block}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi-card{background:#fff;border-radius:10px;padding:16px 18px;border:1px solid #e8ecf0;position:relative;overflow:hidden}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.kpi-card.teal::before{background:#00d4aa}
+.kpi-card.blue::before{background:#1a6af5}
+.kpi-card.amber::before{background:#f59e0b}
+.kpi-card.rose::before{background:#f43f5e}
+.kpi-card.purple::before{background:#7c3aed}
+.kpi-card.navy::before{background:#0f1c3f}
+.kpi-card.green::before{background:#10b981}
+.kpi-card.indigo::before{background:#4f46e5}
+.kpi-label{font-size:10.5px;color:#6b7a94;font-weight:500;letter-spacing:.3px;margin-bottom:8px}
+.kpi-val{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#0f1c3f;line-height:1}
+.kpi-sub{font-size:10.5px;color:#00a87a;font-weight:500;margin-top:5px}
+.kpi-sub.neg{color:#ef4444}
+.card{background:#fff;border-radius:10px;border:1px solid #e8ecf0;padding:18px 20px;margin-bottom:16px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:#0f1c3f}
+.card-badge{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:600}
+.badge-teal{background:#dcfdf4;color:#0a7a5a}
+.badge-blue{background:#dbeafe;color:#1a4baf}
+.badge-amber{background:#fef3c7;color:#92400e}
+.badge-red{background:#fee2e2;color:#991b1b}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:16px}
+.funnel-wrap{display:flex;flex-direction:column;gap:6px;padding:6px 0}
+.funnel-row{display:flex;align-items:center;gap:12px}
+.funnel-label{width:160px;font-size:11.5px;color:#4b5563;text-align:right;flex-shrink:0}
+.funnel-bar-wrap{flex:1;background:#f0f4fa;border-radius:4px;height:32px;position:relative;overflow:hidden}
+.funnel-bar{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:10px;font-size:11px;font-weight:600;color:#fff;transition:width .6s ease}
+.funnel-count{width:70px;text-align:right;font-size:11px;font-weight:600;color:#0f1c3f;flex-shrink:0}
+.funnel-pct{width:44px;text-align:right;font-size:10px;color:#6b7a94;flex-shrink:0}
+.seg-table{width:100%;border-collapse:collapse;font-size:12px}
+.seg-table th{background:#f7f9fc;color:#6b7a94;font-size:10.5px;font-weight:600;padding:9px 12px;text-align:left;border-bottom:1px solid #e8ecf0;text-transform:uppercase;letter-spacing:.4px}
+.seg-table td{padding:11px 12px;border-bottom:1px solid #f0f4fa;color:#1a2035;font-weight:400}
+.seg-table tr:hover td{background:#fafbff}
+.seg-rank{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.rank1{background:#fef3c7;color:#92400e}
+.rank2{background:#f0fdf4;color:#166534}
+.rank3{background:#eff6ff;color:#1e40af}
+.rank4{background:#fdf4ff;color:#7c2d8c}
+.rank5{background:#f9fafb;color:#374151}
+.pct-pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10.5px;font-weight:600}
+.pill-green{background:#dcfce7;color:#15803d}
+.pill-amber{background:#fef9c3;color:#a16207}
+.pill-red{background:#fee2e2;color:#dc2626}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exp-card{background:#fff;border:1px solid #e8ecf0;border-radius:10px;padding:16px}
+.exp-status{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.exp-dot{width:7px;height:7px;border-radius:50%}
+.exp-name{font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:600;color:#0f1c3f;margin-bottom:4px}
+.exp-hypo{font-size:11px;color:#6b7a94;margin-bottom:10px;line-height:1.5}
+.exp-variants{display:flex;gap:6px;margin-bottom:10px}
+.exp-var{flex:1;background:#f7f9fc;border-radius:6px;padding:7px 9px;font-size:10.5px}
+.exp-var-label{color:#6b7a94;font-size:9.5px;font-weight:600;text-transform:uppercase;margin-bottom:2px}
+.exp-result{background:#dcfdf4;border-radius:6px;padding:8px 10px;font-size:11px;color:#0a7a5a;font-weight:600}
+.exp-result.negative{background:#fee2e2;color:#991b1b}
+.exp-result.neutral{background:#f0f4fa;color:#4b5563}
+.pipeline-steps{display:flex;align-items:center;gap:0;margin-bottom:16px}
+.pipe-step{flex:1;text-align:center;position:relative}
+.pipe-step::after{content:'';position:absolute;top:14px;right:-1px;width:2px;height:1px;background:#e8ecf0}
+.pipe-bubble{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin:0 auto 4px;color:#fff}
+.pipe-label{font-size:9.5px;color:#6b7a94;font-weight:500}
+.pipe-val{font-size:11px;font-weight:700;color:#0f1c3f}
+.risk-rows{display:flex;flex-direction:column;gap:7px}
+.risk-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:7px;border:1px solid #e8ecf0}
+.risk-name{font-size:12px;font-weight:500;color:#0f1c3f}
+.risk-detail{font-size:10.5px;color:#6b7a94}
+.risk-badge{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:600}
+.map-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.city-card{background:#fff;border:1px solid #e8ecf0;border-radius:8px;padding:12px;text-align:center}
+.city-name{font-size:11px;font-weight:600;color:#0f1c3f;margin-bottom:3px}
+.city-val{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:#1a6af5}
+.city-sub{font-size:9.5px;color:#6b7a94}
+.icp-tags{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
+.icp-tag{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s}
+.progress-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.progress-label{width:130px;font-size:11.5px;color:#4b5563;flex-shrink:0}
+.progress-track{flex:1;background:#f0f4fa;border-radius:4px;height:8px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px}
+.progress-val{width:36px;text-align:right;font-size:11px;font-weight:600;color:#0f1c3f;flex-shrink:0}
+.upsell-list{display:flex;flex-direction:column;gap:8px}
+.upsell-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:7px;border:1px solid #e8ecf0}
+.upsell-company{font-size:12px;font-weight:600;color:#0f1c3f}
+.upsell-signal{font-size:10.5px;color:#6b7a94}
+.score-ring{display:flex;align-items:center;gap:8px}
+.ring-val{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700}
+</style>
+
+<div class="shell">
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-title">SKYDO GTM</div>
+    <div class="logo-sub">Revenue Intelligence Platform</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Overview</div>
+    <div class="nav-item active" onclick="showModule('overview',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1" fill="currentColor" opacity=".8"/><rect x="9" y="1" width="6" height="6" rx="1" fill="currentColor" opacity=".4"/><rect x="1" y="9" width="6" height="6" rx="1" fill="currentColor" opacity=".4"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" opacity=".6"/></svg>
+      GTM Overview
+    </div>
+    <div class="nav-section">Growth</div>
+    <div class="nav-item" onclick="showModule('funnel',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M1 2h14l-5 6v5l-4-2V8L1 2z" fill="currentColor" opacity=".7"/></svg>
+      Funnel Analytics
+    </div>
+    <div class="nav-item" onclick="showModule('segments',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="5" cy="5" r="3" fill="currentColor" opacity=".7"/><circle cx="11" cy="9" r="3" fill="currentColor" opacity=".5"/><circle cx="5" cy="12" r="2" fill="currentColor" opacity=".6"/></svg>
+      Segment Intelligence
+    </div>
+    <div class="nav-item" onclick="showModule('experiments',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M6 1v5L2 13h12L10 6V1M6 1h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      Growth Lab
+    </div>
+    <div class="nav-section">Revenue</div>
+    <div class="nav-item" onclick="showModule('revenue',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M2 12L6 7l3 3 5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Revenue Intelligence
+    </div>
+    <div class="nav-item" onclick="showModule('retention',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 3v4l3 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      Retention Engine
+    </div>
+    <div class="nav-section">Strategy</div>
+    <div class="nav-item" onclick="showModule('market',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M2 8h12M8 2c-2 2-2 8 0 12M8 2c2 2 2 8 0 12" stroke="currentColor" stroke-width="1" opacity=".7"/></svg>
+      Market Expansion
+    </div>
+  </nav>
+  <div class="sidebar-bottom">
+    <div style="font-size:11px;color:rgba(255,255,255,.4)"><span class="status-dot"></span>Live · Apr 2026</div>
+  </div>
+</div>
+
+<div class="main">
+<div class="topbar">
+  <div class="topbar-left" id="page-title">GTM Overview Dashboard</div>
+  <div class="topbar-right">
+    <select style="font-size:11px;border:1px solid #e8ecf0;border-radius:6px;padding:4px 8px;background:#fff;color:#4b5563">
+      <option>MTD — Apr 2026</option><option>Q1 2026</option><option>Last 90 days</option>
+    </select>
+    <span class="badge-live">● LIVE</span>
+    <div class="topbar-avatar">SK</div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- MODULE 1: OVERVIEW -->
+<div class="module active" id="mod-overview">
+  <div class="kpi-grid">
+    <div class="kpi-card teal"><div class="kpi-label">ACTIVE EXPORTER ACCOUNTS</div><div class="kpi-val">1,248</div><div class="kpi-sub">↑ +84 vs last month</div></div>
+    <div class="kpi-card blue"><div class="kpi-label">NEW SIGNUPS THIS MONTH</div><div class="kpi-val">184</div><div class="kpi-sub">↑ +23% MoM</div></div>
+    <div class="kpi-card amber"><div class="kpi-label">FIRST PAYMENT ACTIVATION</div><div class="kpi-val">68%</div><div class="kpi-sub">↑ +4pp vs Q1 avg</div></div>
+    <div class="kpi-card green"><div class="kpi-label">AVG TIME TO FIRST PAYMENT</div><div class="kpi-val">1.9 days</div><div class="kpi-sub">↓ -0.3d improvement</div></div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card purple"><div class="kpi-label">30-DAY RETENTION RATE</div><div class="kpi-val">81%</div><div class="kpi-sub">↑ +3pp MoM</div></div>
+    <div class="kpi-card indigo"><div class="kpi-label">LTV / CAC RATIO</div><div class="kpi-val">5.6×</div><div class="kpi-sub">↑ strong unit economics</div></div>
+    <div class="kpi-card rose"><div class="kpi-label">REVENUE PROCESSED MTD</div><div class="kpi-val">$2.4M</div><div class="kpi-sub">↑ +18% vs Mar '26</div></div>
+    <div class="kpi-card navy"><div class="kpi-label">FX SAVINGS DELIVERED</div><div class="kpi-val">₹38.6L</div><div class="kpi-sub">vs traditional bank</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Monthly Revenue Volume ($)</span><span class="card-badge badge-teal">Growing</span></div>
+      <div style="position:relative;height:160px"><canvas id="revChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Activation Rate Trend (%)</span><span class="card-badge badge-blue">North Star</span></div>
+      <div style="position:relative;height:160px"><canvas id="actChart"></canvas></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Revenue by Segment</span></div>
+      <div style="position:relative;height:160px"><canvas id="segRevChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Cohort Retention (Week)</span><span class="card-badge badge-amber">Improving</span></div>
+      <div style="position:relative;height:160px"><canvas id="cohortChart"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 2: FUNNEL -->
+<div class="module" id="mod-funnel">
+  <div class="grid2">
+    <div class="card" style="grid-column:1/-1">
+      <div class="card-header">
+        <span class="card-title">GTM Growth Funnel — Apr 2026</span>
+        <div style="display:flex;gap:8px">
+          <select style="font-size:11px;border:1px solid #e8ecf0;border-radius:6px;padding:3px 7px"><option>All Segments</option><option>SaaS Agencies</option><option>Freelancers</option><option>Design Studios</option></select>
+          <select style="font-size:11px;border:1px solid #e8ecf0;border-radius:6px;padding:3px 7px"><option>All Channels</option><option>Organic</option><option>CA Referral</option><option>Paid</option></select>
+        </div>
+      </div>
+      <div class="funnel-wrap">
+        <div class="funnel-row"><div class="funnel-label">Awareness</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:100%;background:#1a6af5">10,000 visitors</div></div><div class="funnel-count">10,000</div><div class="funnel-pct">—</div></div>
+        <div class="funnel-row"><div class="funnel-label">Lead / Signup</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:64%;background:#1a6af5cc">1,800 signups</div></div><div class="funnel-count">1,800</div><div class="funnel-pct" style="color:#10b981">18%</div></div>
+        <div class="funnel-row"><div class="funnel-label">KYC Initiated</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:52%;background:#00d4aa">1,320</div></div><div class="funnel-count">1,320</div><div class="funnel-pct" style="color:#10b981">73%</div></div>
+        <div class="funnel-row"><div class="funnel-label">KYC Completed</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:42%;background:#00b894">1,080</div></div><div class="funnel-count">1,080</div><div class="funnel-pct" style="color:#f59e0b">82%</div></div>
+        <div class="funnel-row"><div class="funnel-label">First Invoice Created</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:35%;background:#7c3aed">880</div></div><div class="funnel-count">880</div><div class="funnel-pct" style="color:#f59e0b">81%</div></div>
+        <div class="funnel-row"><div class="funnel-label">First Payment Received</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:28%;background:#5b21b6">720</div></div><div class="funnel-count">720</div><div class="funnel-pct" style="color:#ef4444">82%</div></div>
+        <div class="funnel-row"><div class="funnel-label">2nd Payment in 30 Days</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:19%;background:#f59e0b">500</div></div><div class="funnel-count">500</div><div class="funnel-pct" style="color:#ef4444">69%</div></div>
+        <div class="funnel-row"><div class="funnel-label">High-Retention Customer</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:13%;background:#10b981">340</div></div><div class="funnel-count">340</div><div class="funnel-pct" style="color:#10b981">68%</div></div>
+      </div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid #f0f4fa;display:flex;gap:20px;flex-wrap:wrap">
+        <div style="font-size:11px;color:#6b7a94">Overall Conversion: <strong style="color:#0f1c3f">3.4%</strong> (Awareness → High Retention)</div>
+        <div style="font-size:11px;color:#6b7a94">Biggest Drop-off: <strong style="color:#ef4444">Signup → KYC (18%)</strong></div>
+        <div style="font-size:11px;color:#6b7a94">Best Stage: <strong style="color:#10b981">KYC Initiated → Completed (82%)</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Drop-off by Acquisition Channel</span></div>
+      <div style="position:relative;height:170px"><canvas id="channelChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">KYC Completion Rate — Geography</span></div>
+      <div class="map-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="city-card"><div class="city-name">Bengaluru</div><div class="city-val">86%</div><div class="city-sub">312 accounts</div></div>
+        <div class="city-card"><div class="city-name">Mumbai</div><div class="city-val">81%</div><div class="city-sub">224 accounts</div></div>
+        <div class="city-card"><div class="city-name">Hyderabad</div><div class="city-val">79%</div><div class="city-sub">178 accounts</div></div>
+        <div class="city-card"><div class="city-name">Pune</div><div class="city-val">76%</div><div class="city-sub">142 accounts</div></div>
+        <div class="city-card"><div class="city-name">Chennai</div><div class="city-val">72%</div><div class="city-sub">98 accounts</div></div>
+        <div class="city-card"><div class="city-name">Delhi NCR</div><div class="city-val">68%</div><div class="city-sub">86 accounts</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 3: SEGMENTS -->
+<div class="module" id="mod-segments">
+  <div class="card">
+    <div class="card-header"><span class="card-title">Customer Segment Intelligence</span><span class="card-badge badge-blue">ICP Analysis</span></div>
+    <table class="seg-table">
+      <thead><tr><th>#</th><th>Segment</th><th>CAC</th><th>Activation</th><th>30D Retention</th><th>LTV</th><th>Payback</th><th>LTV/CAC</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td><div class="seg-rank rank1">1</div></td><td><strong>SaaS Agencies</strong><br><span style="font-size:10px;color:#6b7a94">B2B recurring clients</span></td><td>₹2,400</td><td><span class="pct-pill pill-green">78%</span></td><td><span class="pct-pill pill-green">88%</span></td><td>₹18,000</td><td>2.1 mo</td><td><strong style="color:#0a7a5a">7.5×</strong></td><td><span class="card-badge badge-teal">Top Priority</span></td></tr>
+        <tr><td><div class="seg-rank rank2">2</div></td><td><strong>IT Service Exporters</strong><br><span style="font-size:10px;color:#6b7a94">Mid-market firms</span></td><td>₹2,900</td><td><span class="pct-pill pill-green">74%</span></td><td><span class="pct-pill pill-green">84%</span></td><td>₹16,500</td><td>2.4 mo</td><td><strong style="color:#0a7a5a">5.7×</strong></td><td><span class="card-badge badge-teal">High</span></td></tr>
+        <tr><td><div class="seg-rank rank3">3</div></td><td><strong>Product Consultancies</strong><br><span style="font-size:10px;color:#6b7a94">Project-based</span></td><td>₹3,100</td><td><span class="pct-pill pill-green">70%</span></td><td><span class="pct-pill pill-amber">75%</span></td><td>₹14,200</td><td>2.8 mo</td><td><strong style="color:#1a6af5">4.6×</strong></td><td><span class="card-badge badge-blue">Invest</span></td></tr>
+        <tr><td><div class="seg-rank rank4">4</div></td><td><strong>Design Studios</strong><br><span style="font-size:10px;color:#6b7a94">Creative agencies</span></td><td>₹3,200</td><td><span class="pct-pill pill-amber">65%</span></td><td><span class="pct-pill pill-amber">70%</span></td><td>₹12,000</td><td>3.5 mo</td><td><strong style="color:#1a6af5">3.75×</strong></td><td><span class="card-badge badge-amber">Optimize</span></td></tr>
+        <tr><td><div class="seg-rank rank5">5</div></td><td><strong>Freelancers</strong><br><span style="font-size:10px;color:#6b7a94">Solo professionals</span></td><td>₹1,100</td><td><span class="pct-pill pill-amber">58%</span></td><td><span class="pct-pill pill-red">52%</span></td><td>₹6,000</td><td>2.7 mo</td><td><strong style="color:#f59e0b">5.5×</strong></td><td><span class="card-badge badge-amber">Monitor</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-header"><span class="card-title">LTV vs CAC Scatter — By Segment</span></div>
+      <div style="position:relative;height:180px"><canvas id="ltvcacChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Activation Rate by Segment</span></div>
+      <div style="position:relative;height:180px"><canvas id="actSegChart"></canvas></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Strategic Recommendation</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:12px">
+      <div style="padding:12px;background:#f0fdf4;border-radius:8px;border-left:3px solid #10b981"><strong style="color:#065f46">Double Down</strong><p style="color:#374151;margin-top:4px">SaaS Agencies + IT Exporters show 7.5× LTV/CAC — highest ROI per marketing rupee</p></div>
+      <div style="padding:12px;background:#fff7ed;border-radius:8px;border-left:3px solid #f59e0b"><strong style="color:#92400e">Experiment</strong><p style="color:#374151;margin-top:4px">Design Studios have low activation — A/B test onboarding to improve 65% → 75%</p></div>
+      <div style="padding:12px;background:#eff6ff;border-radius:8px;border-left:3px solid #1a6af5"><strong style="color:#1e40af">Monitor</strong><p style="color:#374151;margin-top:4px">Freelancers have low CAC but poor 30D retention — investigate churn triggers</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 4: EXPERIMENTS -->
+<div class="module" id="mod-experiments">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <div style="font-size:12px;color:#6b7a94">4 active · 2 concluded · 1 draft</div>
+    <div style="display:flex;gap:8px">
+      <span class="pct-pill pill-green">2 winning</span><span class="pct-pill pill-amber">2 inconclusive</span><span class="pct-pill pill-red">0 failing</span>
+    </div>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="exp-status"><div class="exp-dot" style="background:#10b981"></div><span style="font-size:10px;font-weight:600;color:#10b981">CONCLUDED — WINNER</span></div>
+      <div class="exp-name">Compliance-Led Onboarding</div>
+      <div class="exp-hypo">Reducing compliance anxiety during KYC increases first payment conversion</div>
+      <div class="exp-variants">
+        <div class="exp-var"><div class="exp-var-label">Variant A (Control)</div>Generic onboarding copy</div>
+        <div class="exp-var"><div class="exp-var-label">Variant B (Test)</div>Compliance-first trust messaging</div>
+      </div>
+      <div class="exp-result">+12% activation uplift · 94% confidence · Ship it</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-status"><div class="exp-dot" style="background:#1a6af5"></div><span style="font-size:10px;font-weight:600;color:#1a6af5">ACTIVE — DAY 8/21</span></div>
+      <div class="exp-name">FX Savings Email Nudge</div>
+      <div class="exp-hypo">Showing real ₹ savings vs HDFC/ICICI drives second invoice creation faster</div>
+      <div class="exp-variants">
+        <div class="exp-var"><div class="exp-var-label">Variant A</div>Standard payment reminder</div>
+        <div class="exp-var"><div class="exp-var-label">Variant B</div>Savings-first email with comparison</div>
+      </div>
+      <div class="exp-result neutral">+6% preliminary signal · Need 13 more days</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-status"><div class="exp-dot" style="background:#10b981"></div><span style="font-size:10px;font-weight:600;color:#10b981">CONCLUDED — WINNER</span></div>
+      <div class="exp-name">CA Referral Incentive Program</div>
+      <div class="exp-hypo">CAs who receive a referral benefit will actively recommend Skydo to clients</div>
+      <div class="exp-variants">
+        <div class="exp-var"><div class="exp-var-label">Control</div>No incentive, organic referral</div>
+        <div class="exp-var"><div class="exp-var-label">Treatment</div>₹500 per referred activation</div>
+      </div>
+      <div class="exp-result">+34% referral volume · 3.2× ROI on incentive spend</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-status"><div class="exp-dot" style="background:#f59e0b"></div><span style="font-size:10px;font-weight:600;color:#f59e0b">ACTIVE — DAY 3/14</span></div>
+      <div class="exp-name">FIRA Auto-Generation Feature</div>
+      <div class="exp-hypo">Auto-sending FIRA documents increases perceived value and reduces churn</div>
+      <div class="exp-variants">
+        <div class="exp-var"><div class="exp-var-label">Control</div>Manual FIRA download</div>
+        <div class="exp-var"><div class="exp-var-label">Treatment</div>Instant auto-email FIRA</div>
+      </div>
+      <div class="exp-result neutral">Insufficient data · 11 days remaining</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="card-header"><span class="card-title">Experiment Impact on North Star (Activation Rate %)</span></div>
+    <div style="position:relative;height:140px"><canvas id="expImpactChart"></canvas></div>
+  </div>
+</div>
+
+<!-- MODULE 5: REVENUE -->
+<div class="module" id="mod-revenue">
+  <div class="card">
+    <div class="card-header"><span class="card-title">Payment Pipeline Tracker</span><span class="card-badge badge-blue">Live</span></div>
+    <div class="pipeline-steps">
+      <div class="pipe-step"><div class="pipe-bubble" style="background:#6b7a94">INV</div><div class="pipe-label">Invoice Sent</div><div class="pipe-val">₹1.8Cr</div></div>
+      <div style="flex:0 0 24px;text-align:center;color:#c0ccd8;font-size:14px">→</div>
+      <div class="pipe-step"><div class="pipe-bubble" style="background:#1a6af5">ACK</div><div class="pipe-label">Acknowledged</div><div class="pipe-val">₹1.4Cr</div></div>
+      <div style="flex:0 0 24px;text-align:center;color:#c0ccd8;font-size:14px">→</div>
+      <div class="pipe-step"><div class="pipe-bubble" style="background:#7c3aed">TRN</div><div class="pipe-label">In Transit</div><div class="pipe-val">₹92L</div></div>
+      <div style="flex:0 0 24px;text-align:center;color:#c0ccd8;font-size:14px">→</div>
+      <div class="pipe-step"><div class="pipe-bubble" style="background:#00d4aa">SET</div><div class="pipe-label">Settled</div><div class="pipe-val">₹64L</div></div>
+      <div style="flex:0 0 24px;text-align:center;color:#c0ccd8;font-size:14px">→</div>
+      <div class="pipe-step"><div class="pipe-bubble" style="background:#10b981">✓</div><div class="pipe-label">Paid Out</div><div class="pipe-val">₹58L</div></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Delayed Payment Risk Engine</span><span class="card-badge badge-red">3 Critical</span></div>
+      <div class="risk-rows">
+        <div class="risk-row" style="border-left:3px solid #ef4444"><div><div class="risk-name">TechMinds Agency</div><div class="risk-detail">$8,400 · 7 days overdue · US client</div></div><span class="risk-badge" style="background:#fee2e2;color:#dc2626">HIGH RISK</span></div>
+        <div class="risk-row" style="border-left:3px solid #ef4444"><div><div class="risk-name">PixelForge Studio</div><div class="risk-detail">$3,200 · 5 days overdue · UK client</div></div><span class="risk-badge" style="background:#fee2e2;color:#dc2626">HIGH RISK</span></div>
+        <div class="risk-row" style="border-left:3px solid #f59e0b"><div><div class="risk-name">CodeCraft Solutions</div><div class="risk-detail">$12,000 · 3 days overdue · SG client</div></div><span class="risk-badge" style="background:#fef3c7;color:#92400e">MEDIUM</span></div>
+        <div class="risk-row" style="border-left:3px solid #f59e0b"><div><div class="risk-name">Velocita Digital</div><div class="risk-detail">$2,800 · 3 days · AU client</div></div><span class="risk-badge" style="background:#fef3c7;color:#92400e">MEDIUM</span></div>
+        <div class="risk-row" style="border-left:3px solid #10b981"><div><div class="risk-name">DataLoop Analytics</div><div class="risk-detail">$5,600 · 1 day · CA client</div></div><span class="risk-badge" style="background:#dcfce7;color:#166534">LOW</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">30-Day Cash Flow Forecast</span></div>
+      <div style="position:relative;height:175px"><canvas id="cashflowChart"></canvas></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">FX Savings: Skydo vs Traditional Bank</span><span class="card-badge badge-teal">Avg 1.8% savings</span></div>
+    <div style="position:relative;height:150px"><canvas id="fxChart"></canvas></div>
+  </div>
+</div>
+
+<!-- MODULE 6: RETENTION -->
+<div class="module" id="mod-retention">
+  <div class="grid2">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Usage Depth Score — Workflow Adoption</span></div>
+      <div class="progress-row"><div class="progress-label">Payment only</div><div class="progress-track"><div class="progress-fill" style="width:34%;background:#6b7a94"></div></div><div class="progress-val">34%</div></div>
+      <div class="progress-row"><div class="progress-label">+ Invoice</div><div class="progress-track"><div class="progress-fill" style="width:28%;background:#1a6af5"></div></div><div class="progress-val">28%</div></div>
+      <div class="progress-row"><div class="progress-label">+ FIRA</div><div class="progress-track"><div class="progress-fill" style="width:18%;background:#7c3aed"></div></div><div class="progress-val">18%</div></div>
+      <div class="progress-row"><div class="progress-label">+ Reminders</div><div class="progress-track"><div class="progress-fill" style="width:12%;background:#00d4aa"></div></div><div class="progress-val">12%</div></div>
+      <div class="progress-row"><div class="progress-label">+ Analytics</div><div class="progress-track"><div class="progress-fill" style="width:8%;background:#10b981"></div></div><div class="progress-val">8%</div></div>
+      <div style="margin-top:10px;font-size:11px;color:#6b7a94;background:#f7f9fc;padding:9px;border-radius:6px">Users with 3+ features have <strong style="color:#0f1c3f">91% 90-day retention</strong> vs 54% for payment-only users</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Retention by Cohort</span></div>
+      <div style="position:relative;height:200px"><canvas id="retentionChart"></canvas></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Expansion Likelihood — Upsell Opportunity Alerts</span><span class="card-badge badge-teal">8 accounts flagged</span></div>
+    <div class="upsell-list">
+      <div class="upsell-item" style="border-left:3px solid #10b981"><div><div class="upsell-company">NovaByte Technologies</div><div class="upsell-signal">+40% txn volume, 3 new clients added, daily logins ↑</div></div><div><span class="card-badge badge-teal" style="white-space:nowrap">Volume Upgrade</span></div></div>
+      <div class="upsell-item" style="border-left:3px solid #1a6af5"><div><div class="upsell-company">Kreative Studio Co.</div><div class="upsell-signal">5 invoices sent this month, exploring reminders</div></div><div><span class="card-badge badge-blue" style="white-space:nowrap">Feature Upsell</span></div></div>
+      <div class="upsell-item" style="border-left:3px solid #7c3aed"><div><div class="upsell-company">Archon Consulting</div><div class="upsell-signal">2 new team members added, finance team integration signals</div></div><div><span class="card-badge" style="background:#f3e8ff;color:#6b21a8;white-space:nowrap">Team Plan</span></div></div>
+      <div class="upsell-item" style="border-left:3px solid #f59e0b"><div><div class="upsell-company">DataPulse Analytics</div><div class="upsell-signal">Receiving from 4 countries — FX bundling opportunity</div></div><div><span class="card-badge badge-amber" style="white-space:nowrap">FX Bundle</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 7: MARKET -->
+<div class="module" id="mod-market">
+  <div class="card">
+    <div class="card-header"><span class="card-title">High-Potential ICP Clusters</span><span class="card-badge badge-blue">Target Segments</span></div>
+    <div class="icp-tags">
+      <span class="icp-tag" style="background:#dcfdf4;color:#065f46">SaaS Agencies ●</span>
+      <span class="icp-tag" style="background:#dbeafe;color:#1e3a8a">Dev Shops ●</span>
+      <span class="icp-tag" style="background:#f3e8ff;color:#581c87">Export Consultancies ●</span>
+      <span class="icp-tag" style="background:#fef9c3;color:#78350f">Amazon Sellers ●</span>
+      <span class="icp-tag" style="background:#fee2e2;color:#991b1b">Design Studios ●</span>
+      <span class="icp-tag" style="background:#f0fdf4;color:#14532d">IT Staffing Firms ●</span>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-header"><span class="card-title">City-Level Conversion Performance</span></div>
+      <div class="map-grid">
+        <div class="city-card" style="border-top:2px solid #10b981"><div class="city-name">Bengaluru</div><div class="city-val" style="color:#10b981">312</div><div class="city-sub">accounts · 86% act.</div></div>
+        <div class="city-card" style="border-top:2px solid #1a6af5"><div class="city-name">Mumbai</div><div class="city-val" style="color:#1a6af5">224</div><div class="city-sub">accounts · 81% act.</div></div>
+        <div class="city-card" style="border-top:2px solid #7c3aed"><div class="city-name">Hyderabad</div><div class="city-val" style="color:#7c3aed">178</div><div class="city-sub">accounts · 79% act.</div></div>
+        <div class="city-card" style="border-top:2px solid #f59e0b"><div class="city-name">Pune</div><div class="city-val" style="color:#f59e0b">142</div><div class="city-sub">accounts · 76% act.</div></div>
+        <div class="city-card" style="border-top:2px solid #ef4444"><div class="city-name">Chennai</div><div class="city-val" style="color:#ef4444">98</div><div class="city-sub">accounts · 72% act.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Partner-Led GTM Performance</span></div>
+      <div style="position:relative;height:180px"><canvas id="partnerChart"></canvas></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Market Expansion Opportunity Map</span><span class="card-badge badge-amber">Q2 2026 Targets</span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:12px">
+      <div style="padding:13px;background:#f0fdf4;border-radius:8px;border:1px solid #bbf7d0"><strong style="color:#065f46;font-size:11px;text-transform:uppercase;letter-spacing:.4px">Expand Now</strong><p style="margin-top:6px;font-size:11.5px;color:#374151;line-height:1.5">Bengaluru IT corridor — 200+ dev shops under-served by current GTM motion</p><div style="margin-top:8px;font-size:10.5px;color:#6b7a94">Potential: +180 accounts · Est CAC ₹1,800</div></div>
+      <div style="padding:13px;background:#fff7ed;border-radius:8px;border:1px solid #fed7aa"><strong style="color:#92400e;font-size:11px;text-transform:uppercase;letter-spacing:.4px">Test Market</strong><p style="margin-top:6px;font-size:11.5px;color:#374151;line-height:1.5">Pune startup ecosystem — high density of product consultancies & design firms</p><div style="margin-top:8px;font-size:10.5px;color:#6b7a94">Potential: +120 accounts · Est CAC ₹2,200</div></div>
+      <div style="padding:13px;background:#eff6ff;border-radius:8px;border:1px solid #bfdbfe"><strong style="color:#1e40af;font-size:11px;text-transform:uppercase;letter-spacing:.4px">Research Phase</strong><p style="margin-top:6px;font-size:11.5px;color:#374151;line-height:1.5">Kochi & Coimbatore SME clusters — emerging export hubs with low competition</p><div style="margin-top:8px;font-size:10.5px;color:#6b7a94">Potential: +90 accounts · Est CAC ₹1,600</div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const pageTitles = {
+  overview: 'GTM Overview Dashboard',
+  funnel: 'GTM Funnel Analytics',
+  segments: 'Customer Segment Intelligence',
+  experiments: 'Growth Lab — Experimentation',
+  revenue: 'Revenue Realization Intelligence',
+  retention: 'Retention & Expansion Engine',
+  market: 'Market Expansion Dashboard'
+};
+function showModule(id, el) {
+  document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('mod-' + id).classList.add('active');
+  el.classList.add('active');
+  document.getElementById('page-title').textContent = pageTitles[id];
+}
+
+Chart.defaults.font.family = 'DM Sans';
+Chart.defaults.font.size = 11;
+
+const months = ['Oct','Nov','Dec','Jan','Feb','Mar','Apr'];
+new Chart(document.getElementById('revChart'), {
+  type:'line', data:{labels:months, datasets:[{label:'Rev ($K)',data:[1200,1450,1600,1800,2000,2200,2400],borderColor:'#1a6af5',backgroundColor:'rgba(26,106,245,.08)',fill:true,tension:.4,pointRadius:3}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{grid:{color:'#f0f4fa'},ticks:{callback:v=>'$'+v/1000+'K'}}}}
+});
+new Chart(document.getElementById('actChart'), {
+  type:'line', data:{labels:months, datasets:[{label:'Activation %',data:[58,61,63,64,66,67,68],borderColor:'#00d4aa',backgroundColor:'rgba(0,212,170,.08)',fill:true,tension:.4,pointRadius:3}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:50,max:80,grid:{color:'#f0f4fa'},ticks:{callback:v=>v+'%'}}}}
+});
+new Chart(document.getElementById('segRevChart'), {
+  type:'doughnut', data:{labels:['SaaS Agencies','IT Exporters','Consultancies','Design','Freelancers'],datasets:[{data:[38,28,17,11,6],backgroundColor:['#00d4aa','#1a6af5','#7c3aed','#f59e0b','#e5e7eb'],borderWidth:0}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:10},boxWidth:10}}}}
+});
+new Chart(document.getElementById('cohortChart'), {
+  type:'bar', data:{labels:['W1','W2','W3','W4','W5','W6','W7','W8'],datasets:[{label:'Jan Cohort',data:[100,82,76,72,70,68,66,65],backgroundColor:'#1a6af5',borderRadius:3},{label:'Feb Cohort',data:[100,85,79,75,72,71,70,null],backgroundColor:'#00d4aa',borderRadius:3}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10},boxWidth:10}}},scales:{y:{max:100,ticks:{callback:v=>v+'%'},grid:{color:'#f0f4fa'}}}}
+});
+new Chart(document.getElementById('channelChart'), {
+  type:'bar',
+  data:{labels:['Organic SEO','CA Referral','Paid Search','Community','Cold Outreach'],datasets:[{label:'Signup Rate',data:[18,32,12,24,9],backgroundColor:['#1a6af5','#10b981','#f59e0b','#7c3aed','#6b7a94'],borderRadius:4}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>v+'%'},grid:{color:'#f0f4fa'}}}}
+});
+new Chart(document.getElementById('ltvcacChart'), {
+  type:'bubble',
+  data:{datasets:[
+    {label:'SaaS Agencies',data:[{x:2400,y:18000,r:14}],backgroundColor:'rgba(0,212,170,.7)'},
+    {label:'IT Exporters',data:[{x:2900,y:16500,r:12}],backgroundColor:'rgba(26,106,245,.7)'},
+    {label:'Consultancies',data:[{x:3100,y:14200,r:9}],backgroundColor:'rgba(124,58,237,.7)'},
+    {label:'Design',data:[{x:3200,y:12000,r:8}],backgroundColor:'rgba(245,158,11,.7)'},
+    {label:'Freelancers',data:[{x:1100,y:6000,r:6}],backgroundColor:'rgba(107,122,148,.7)'},
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10},boxWidth:10}}},scales:{x:{title:{display:true,text:'CAC (₹)',font:{size:10}},grid:{color:'#f0f4fa'}},y:{title:{display:true,text:'LTV (₹)',font:{size:10}},grid:{color:'#f0f4fa'}}}}
+});
+new Chart(document.getElementById('actSegChart'), {
+  type:'bar',
+  data:{labels:['SaaS','IT Exp.','Consult.','Design','Freelance'],datasets:[{data:[78,74,70,65,58],backgroundColor:['#00d4aa','#10b981','#1a6af5','#f59e0b','#e5e7eb'],borderRadius:5}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{max:100,ticks:{callback:v=>v+'%'},grid:{color:'#f0f4fa'}}}}
+});
+new Chart(document.getElementById('expImpactChart'), {
+  type:'line',
+  data:{labels:['Jan','Feb','Mar (Compliance Exp)','Apr Est.'],datasets:[{label:'Activation Rate',data:[61,63,68,70],borderColor:'#00d4aa',backgroundColor:'rgba(0,212,170,.1)',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:['#1a6af5','#1a6af5','#ef4444','#00d4aa']}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:55,max:75,ticks:{callback:v=>v+'%'},grid:{color:'#f0f4fa'}}}}
+});
+new Chart(document.getElementById('cashflowChart'), {
+  type:'bar',
+  data:{labels:['Wk1','Wk2','Wk3','Wk4'],datasets:[{label:'Expected Inflow (₹L)',data:[18,24,31,28],backgroundColor:'rgba(0,212,170,.8)',borderRadius:4},{label:'Delayed (₹L)',data:[4,2,5,3],backgroundColor:'rgba(245,158,11,.8)',borderRadius:4}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10},boxWidth:10}}},scales:{y:{stacked:false,ticks:{callback:v=>'₹'+v+'L'},grid:{color:'#f0f4fa'}}}}
+});
+new Chart(document.getElementById('fxChart'), {
+  type:'bar',
+  data:{labels:['$10K','$25K','$50K','$1L','$2L'],datasets:[{label:'Traditional Bank',data:[1.8,1.8,1.8,1.8,1.8],backgroundColor:'rgba(107,122,148,.4)',borderRadius:3},{label:'Skydo',data:[0.5,0.45,0.4,0.38,0.35],backgroundColor:'rgba(0,212,170,.8)',borderRadius:3}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10},boxWidth:10}}},scales:{y:{title:{display:true,text:'Cost %',font:{size:10}},grid:{color:'#f0f4fa'}}}}
+});
+new Chart(document.getElementById('retentionChart'), {
+  type:'line',
+  data:{labels:['Day 0','Day 7','Day 14','Day 30','Day 60','Day 90'],datasets:[
+    {label:'3+ Features',data:[100,96,94,91,88,85],borderColor:'#10b981',tension:.3,borderWidth:2,pointRadius:3},
+    {label:'2 Features',data:[100,88,82,76,70,65],borderColor:'#1a6af5',tension:.3,borderWidth:2,pointRadius:3},
+    {label:'Payment Only',data:[100,72,64,54,42,34],borderColor:'#f59e0b',tension:.3,borderWidth:2,pointRadius:3}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10},boxWidth:10}}},scales:{y:{max:100,ticks:{callback:v=>v+'%'},grid:{color:'#f0f4fa'}}}}
+});
+new Chart(document.getElementById('partnerChart'), {
+  type:'bar',
+  data:{labels:['CA Network','Export Consultants','Startup Communities','Industry Assoc.'],datasets:[{label:'Referrals',data:[142,86,64,38],backgroundColor:['#1a6af5','#00d4aa','#7c3aed','#f59e0b'],borderRadius:5}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'#f0f4fa'}}}}
+});
+</script>
