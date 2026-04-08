@@ -11,7 +11,7 @@ A high-fidelity, fully interactive web-based SaaS dashboard that functions as a 
 - **Internal GTM team** — product managers, growth analysts, and business leadership who need a single source of truth for acquisition, activation, retention, and expansion data
 - **Indian service exporters** — agencies, SaaS consultancies, and freelancers who need complete visibility into their international payment pipeline and cash flow
 
-The core philosophy: move Skydo from a **transaction tool** to a **growth operating system**.
+The core philosophy: move from a **transaction tool** to a **growth operating system**.
 
 ---
 
